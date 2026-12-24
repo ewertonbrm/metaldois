@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Metal Gear 2</title>
+<meta name="theme-color" content="#0b0f0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Metal Gear 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="btSave">Salvar</button>
+  <button id="btLoad">Carregar</button>
+  <button id="btGod" aria-pressed="false">Invencível: não</button>
+  <button id="btFull" aria-label="Tela cheia">⛶</button>
+</header>
+
+<main id="stage"><div id="screenbox"><div id="wmsx-screen"></div></div></main>
+
+<nav id="menu">
+  <button data-k="F1">Pausa</button>
+  <button data-k="F2">Armas</button>
+  <button data-k="F3">Itens</button>
+  <button data-k="F4">Rádio</button>
+  <button data-k="ENTER">Enter</button>
+</nav>
+
+<div id="dpad" aria-label="Direcional">
+  <i class="u">▲</i><i class="l">◀</i><i class="r">▶</i><i class="d">▼</i>
+</div>
+
+<div id="actions">
+  <button class="act crawl" data-k="SPACE+M">Rastejar</button>
+  <button class="act punch" data-k="M">Soco</button>
+  <button class="act fire" data-k="SPACE">Tiro / OK</button>
+</div>
+
+<dialog id="slots">
+  <h2 id="slotsTitle"></h2>
+  <ul id="slotList"></ul>
+  <div class="row">
+    <button id="btExport">Exportar saves</button>
+    <label class="btn">Importar saves<input id="inImport" type="file" accept=".json,application/json" hidden></label>
+    <button id="btClose">Fechar</button>
+  </div>
+</dialog>
+
+<div id="pick" hidden>
+  <p>Escolha o arquivo do jogo (.rom). Ele fica guardado só neste aparelho.</p>
+  <label class="btn">Escolher ROM<input id="inRom" type="file" hidden></label>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="wmsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

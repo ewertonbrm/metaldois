@@ -1,0 +1,38 @@
+METAL GEAR 2: SOLID SNAKE - WebApp (PWA)
+
+TESTAR NO COMPUTADOR
+  1. Descompacte a pasta.
+  2. Rode:  python servidor.py
+  3. Abra:  http://localhost:8000
+  (Abrir o index.html com duplo clique não funciona.)
+
+INSTALAR NO CELULAR
+  O PWA precisa de um endereço HTTPS. Envie a pasta para uma hospedagem de
+  arquivos estáticos (Netlify, Cloudflare Pages, GitHub Pages etc.).
+  IMPORTANTE: o arquivo jogo.rom é protegido por direitos autorais. Se o
+  endereço for público, APAGUE jogo.rom antes de enviar. O app vai pedir o
+  arquivo .rom na primeira abertura e guardá-lo só no aparelho.
+  - Android (Chrome): menu > Instalar app / Adicionar à tela inicial.
+  - iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+  Depois da primeira abertura completa, funciona sem internet.
+
+CONTROLES
+  Direcional ....... andar
+  Tiro / OK ........ usar arma e avançar diálogos
+  Soco ............. soco
+  Rastejar ......... deita (depois use o direcional); toque Soco para levantar
+  Pausa, Armas, Itens, Rádio ... F1 a F4 do MSX
+
+SALVAR
+  Salvar/Carregar: 3 slots que guardam o ponto exato do jogo.
+  Automático: a cada 20 s e ao sair, depois que você anda com o Snake.
+  Os saves ficam no navegador do aparelho. Limpar os dados do site apaga tudo;
+  use "Exportar saves" para ter uma cópia.
+
+INVENCIBILIDADE
+  Mantém a vida sempre cheia. Não garante proteção contra mortes instantâneas
+  ou eventos do roteiro que causam fim de jogo.
+
+CRÉDITOS
+  Emulador WebMSX 6.0, de Paulo Augusto Peccin (github.com/ppeccin/WebMSX),
+  com a BIOS livre C-BIOS. Endereço da vida confirmado com os trainers do openMSX.

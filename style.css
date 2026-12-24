@@ -1,0 +1,53 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#0b0f0d;color:#cfe8d5;font:600 14px system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
+body{position:fixed;inset:0;display:grid;gap:8px;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  grid-template:"top top" auto "stage stage" auto "menu menu" auto "dpad act" minmax(0,1fr) / 1fr 1fr}
+button,.btn{font:inherit;color:inherit;background:#16241c;border:1px solid #2f5540;border-radius:8px;padding:9px 10px;min-height:40px;cursor:pointer;display:inline-block;text-align:center}
+button.on,button[aria-pressed=true]{background:#2f7a4f;border-color:#7fe0a4;color:#fff}
+#top{grid-area:top;display:flex;gap:6px}
+#top button{flex:1;padding-inline:4px}
+#top #btFull{flex:0 0 44px}
+#stage{grid-area:stage;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;container-type:inline-size}
+#screenbox{position:relative;width:min(100%,calc(52vh * 1.29));aspect-ratio:1.29;background:#000;overflow:hidden}
+
+/* o emulador define tamanhos próprios; aqui forçamos a tela a preencher a caixa */
+#wmsx-screen,#wmsx-screen-fs,#wmsx-screen-fs-center,#wmsx-screen-canvas-outer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;transform:none!important;border:0!important}
+#wmsx-screen-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;image-rendering:pixelated}
+#wmsx-bar,#wmsx-bar-outer,#wmsx-osd,#wmsx-logo-message,#wmsx-touch-left,#wmsx-touch-right,#wmsx-virtual-keyboard{display:none!important}
+
+#menu{grid-area:menu;display:flex;gap:6px}
+#menu button{flex:1;padding-inline:2px;font-size:12px}
+
+#dpad{grid-area:dpad;align-self:center;justify-self:center;position:relative;width:min(44vw,100%,190px);aspect-ratio:1;border-radius:50%;background:#111c16;border:1px solid #2f5540}
+#dpad i{position:absolute;font-style:normal;font-size:24px;width:34%;height:34%;display:grid;place-items:center;border-radius:12px;background:#1c3024}
+#dpad i.on{background:#2f7a4f;color:#fff}
+#dpad .u{left:33%;top:3%}#dpad .d{left:33%;bottom:3%}#dpad .l{top:33%;left:3%}#dpad .r{top:33%;right:3%}
+
+#actions{grid-area:act;align-self:center;justify-self:center;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,200px)}
+.act{aspect-ratio:1;border-radius:50%;font-size:13px}
+.act.crawl{grid-column:1/-1;aspect-ratio:auto;border-radius:24px;min-height:44px}
+.act.fire{background:#5a1d18;border-color:#d9604f}
+.act.on{filter:brightness(1.7)}
+
+dialog{margin:auto;width:min(94vw,440px);max-height:92vh;overflow:auto;background:#0f1813;color:inherit;border:1px solid #2f5540;border-radius:12px;padding:14px}
+dialog::backdrop{background:#000b}
+h2{font-size:16px;margin-bottom:10px}
+ul{list-style:none;display:grid;gap:8px;margin-bottom:12px}
+li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left}
+li img,li .empty{width:96px;aspect-ratio:1.29;background:#000;border-radius:4px;flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#pick{position:fixed;inset:0;background:#0b0f0d;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;z-index:9}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#2f7a4f;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;white-space:nowrap}
+#toast.show{opacity:1}
+
+@media (orientation:landscape){
+  body{grid-template:"dpad top act" auto "dpad stage act" minmax(0,1fr) "dpad menu act" auto / minmax(150px,1fr) auto minmax(150px,1fr)}
+  #screenbox{width:min(58vw,calc((100vh - 120px) * 1.29))}
+  #stage{container-type:normal}
+  #dpad{width:min(100%,190px,45vh)}
+  #actions{width:min(100%,170px)}
+  #top button,#menu button{min-height:34px;padding-block:5px}
+}
+#wmsx-unmute-message::after{content:"Toque em um botão para ligar o som"!important}
