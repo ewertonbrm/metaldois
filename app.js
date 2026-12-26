@@ -45,6 +45,47 @@ $('#btGod').onclick = () => {
 };
 showGod();
 
+/* ---------- sem alarme ----------
+   Os guardas veem e lutam normalmente, mas nada dispara o alarme.
+   Altera o código do jogo só na memória (o arquivo .rom não muda).
+   [posição na ROM, bytes originais, bytes novos] */
+const NO_ALARM = [
+  [0x92f4, [0x3a, 0xa0], [0xaf, 0xc9]],               // disparo do alarme: retorna sem fazer nada
+  [0x92ed, [0x36, 0x02], [0x00, 0x00]],               // passagem para o nível 2
+  [0x9262, [0x36, 0x03], [0x00, 0x00]],               // passagem para o nível 3
+  [0x1d20b, [0x32], [0xc9]],                          // alarme vindo de eventos
+  [0x1d40e, [0x32, 0x5f, 0xca, 0xcd, 0x14, 0x98], [0, 0, 0, 0, 0, 0]],   // alarme de sensores
+];
+let blind = true;
+try { blind = localStorage.mg2blind !== '0'; } catch (e) {}
+function guards() {
+  const m = room().machine, cart = m.bus.getSlot(1), rom = cart && cart.bytes;
+  if (!rom) return;
+  for (const [at, orig, patch] of NO_ALARM) {
+    const from = blind ? orig : patch, to = blind ? patch : orig;
+    if (from.every((b, i) => rom[at + i] === b)) to.forEach((b, i) => { rom[at + i] = b; });
+  }
+  // alarme que já estava tocando (ex.: jogo salvo durante o alerta): encerra
+  if (!blind) return;
+  const level = m.bus.read(0xCA5F);
+  if (level === 1) {                                  // fase de fuga: zera a contagem
+    if (m.bus.read(0xD42B) > 1 || m.bus.read(0xD42C)) { m.bus.write(0xD42B, 1); m.bus.write(0xD42C, 0); }
+  } else if (level === 2 || level === 3) {            // alerta: passa para a fuga, já zerada
+    m.bus.write(0xCA5F, 1); m.bus.write(0xD42B, 1); m.bus.write(0xD42C, 0);
+  }
+}
+function showBlind() {
+  $('#btBlind').setAttribute('aria-pressed', blind);
+  $('#btBlind').textContent = 'Alarme: ' + (blind ? 'desligado' : 'ligado');
+}
+$('#btBlind').onclick = () => {
+  blind = !blind; showBlind();
+  try { localStorage.mg2blind = blind ? '1' : '0'; } catch (e) {}
+  if (ready) guards();
+  toast(blind ? 'O alarme não vai disparar' : 'Alarme voltou ao normal');
+};
+showBlind();
+
 /* ---------- controles ---------- */
 const held = {};                       // tecla -> quantos botões a seguram
 function key(k, down) {
@@ -215,7 +256,7 @@ function boot(bytes) {
     if (!room() || !room().machine.powerIsOn || room().isLoading) return;
     clearInterval(wait);
     const m = room().machine, frame = m.videoClockPulse;
-    m.videoClockPulse = function () { if (god) keepAlive(); return frame.apply(this, arguments); };
+    m.videoClockPulse = function () { if (god) keepAlive(); guards(); return frame.apply(this, arguments); };
     ready = true;
     get('slot-auto').then(d => { if (d) openSlots(false); });   // oferece continuar de onde parou
   }, 100);

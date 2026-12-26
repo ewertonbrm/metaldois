@@ -33,6 +33,16 @@ INVENCIBILIDADE
   Mantém a vida sempre cheia. Não garante proteção contra mortes instantâneas
   ou eventos do roteiro que causam fim de jogo.
 
+SEM ALARME
+  Ligado por padrão (botão "Alarme: desligado"). Os guardas veem e lutam
+  normalmente, mas o alarme não dispara: nem ao ser visto, nem com soco ou
+  tiro. Se algum trecho da história depender de um alarme, toque no botão
+  para ligar o alarme só naquele momento.
+
+ATUALIZAR
+  Envie os arquivos novos para o mesmo endereço, abra o app com internet,
+  feche e abra de novo. Os saves continuam.
+
 CRÉDITOS
   Emulador WebMSX 6.0, de Paulo Augusto Peccin (github.com/ppeccin/WebMSX),
   com a BIOS livre C-BIOS. Endereço da vida confirmado com os trainers do openMSX.
